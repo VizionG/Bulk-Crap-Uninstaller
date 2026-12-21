@@ -5,6 +5,8 @@
 
 using System;
 using System.ComponentModel;
+using System.Collections.Generic;
+using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
@@ -21,6 +23,14 @@ namespace BulkCrapUninstaller.Forms
     {
         private readonly SettingBinder<Settings> _settings = Settings.Default.SettingBinder;
         private bool _restartNeeded;
+        private readonly List<Button> _navigationButtons = new List<Button>();
+
+        private static readonly Color DarkWindowColor = Color.FromArgb(32, 32, 32);
+        private static readonly Color DarkPanelColor = Color.FromArgb(39, 39, 39);
+        private static readonly Color DarkSurfaceColor = Color.FromArgb(45, 45, 45);
+        private static readonly Color DarkSelectionColor = Color.FromArgb(55, 55, 55);
+        private static readonly Color DarkTextColor = Color.FromArgb(243, 243, 243);
+        private static readonly Color DarkAccentColor = Color.FromArgb(0, 120, 212);
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int OpenedTab { get { return tabControl.SelectedIndex; } set { tabControl.SelectedIndex = value; } }
@@ -37,6 +47,7 @@ namespace BulkCrapUninstaller.Forms
             if (DesignMode) return;
 
             Icon = Resources.Icon_Logo;
+            ApplyDarkSettingsDesign();
 
             _settings.BindControl(checkBoxLoud, x => x.MessagesAskRemoveLoudItems, this);
             _settings.BindControl(checkBoxShowAllBadJunk, x => x.MessagesShowAllBadJunk, this);
@@ -100,6 +111,161 @@ namespace BulkCrapUninstaller.Forms
             _settings.SendUpdates(this);
 
             _restartNeeded = false;
+        }
+
+        private void ApplyDarkSettingsDesign()
+        {
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MaximizeBox = true;
+            MinimumSize = new Size(760, 560);
+            BackColor = DarkWindowColor;
+            ForeColor = DarkTextColor;
+
+            if (Controls.Contains(tabControl))
+                Controls.Remove(tabControl);
+
+            var navigationPanel = new Panel
+            {
+                Dock = DockStyle.Left,
+                Width = 220,
+                BackColor = DarkPanelColor,
+                Padding = new Padding(8, 12, 8, 8),
+                Tag = "DarkNavigation"
+            };
+
+            var title = new Label
+            {
+                Dock = DockStyle.Top,
+                Height = 52,
+                Text = "Settings",
+                ForeColor = DarkTextColor,
+                BackColor = DarkPanelColor,
+                Font = new Font(Font.FontFamily, 15f, FontStyle.Regular),
+                TextAlign = ContentAlignment.MiddleLeft,
+                Padding = new Padding(12, 0, 0, 0)
+            };
+            navigationPanel.Controls.Add(title);
+
+            var navigationItems = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.TopDown,
+                WrapContents = false,
+                BackColor = DarkPanelColor,
+                Padding = new Padding(0, 8, 0, 0),
+                Tag = "DarkNavigation"
+            };
+            navigationPanel.Controls.Add(navigationItems);
+            navigationItems.BringToFront();
+
+            tabControl.Appearance = TabAppearance.FlatButtons;
+            tabControl.ItemSize = new Size(1, 1);
+            tabControl.SizeMode = TabSizeMode.Fixed;
+            tabControl.Multiline = false;
+
+            var contentHost = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(12),
+                BackColor = DarkWindowColor
+            };
+            tabControl.Dock = DockStyle.Fill;
+            contentHost.Controls.Add(tabControl);
+
+            for (var i = 0; i < tabControl.TabPages.Count; i++)
+            {
+                var tabIndex = i;
+                var navigationButton = new Button
+                {
+                    Width = 196,
+                    Height = 38,
+                    Margin = new Padding(0, 2, 0, 2),
+                    FlatStyle = FlatStyle.Flat,
+                    TextAlign = ContentAlignment.MiddleLeft,
+                    Padding = new Padding(12, 0, 0, 0),
+                    Text = tabControl.TabPages[tabIndex].Text,
+                    Tag = tabIndex,
+                    BackColor = DarkPanelColor,
+                    ForeColor = DarkTextColor,
+                    Font = new Font(Font.FontFamily, 9f)
+                };
+                navigationButton.FlatAppearance.BorderSize = 0;
+                navigationButton.FlatAppearance.MouseOverBackColor = DarkSelectionColor;
+                navigationButton.Click += (s, e) => tabControl.SelectedIndex = tabIndex;
+                navigationItems.Controls.Add(navigationButton);
+                _navigationButtons.Add(navigationButton);
+            }
+
+            tabControl.SelectedIndexChanged += UpdateNavigationSelection;
+            UpdateNavigationSelection(tabControl, EventArgs.Empty);
+
+            panel4.Dock = DockStyle.Bottom;
+            panel4.BackColor = DarkWindowColor;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.FlatAppearance.BorderSize = 1;
+            button2.FlatAppearance.BorderColor = Color.FromArgb(90, 90, 90);
+            button2.BackColor = DarkSurfaceColor;
+            button2.ForeColor = DarkTextColor;
+            button2.UseVisualStyleBackColor = false;
+
+            Controls.Add(contentHost);
+            Controls.Add(navigationPanel);
+            Controls.SetChildIndex(contentHost, 0);
+            Controls.SetChildIndex(navigationPanel, 1);
+            ApplyDarkColors(this);
+        }
+
+        private void UpdateNavigationSelection(object sender, EventArgs e)
+        {
+            for (var i = 0; i < _navigationButtons.Count; i++)
+            {
+                var selected = i == tabControl.SelectedIndex;
+                _navigationButtons[i].BackColor = selected ? DarkSelectionColor : DarkPanelColor;
+                _navigationButtons[i].ForeColor = selected ? DarkAccentColor : DarkTextColor;
+            }
+        }
+
+        private void ApplyDarkColors(Control root)
+        {
+            foreach (Control control in root.Controls)
+            {
+                if (Equals(control.Tag, "DarkNavigation"))
+                    continue;
+
+                if (control is TabControl)
+                {
+                    control.BackColor = DarkWindowColor;
+                    control.ForeColor = DarkTextColor;
+                }
+                else if (control is TabPage)
+                {
+                    control.BackColor = DarkWindowColor;
+                    control.ForeColor = DarkTextColor;
+                }
+                else if (control is TextBoxBase or ComboBox)
+                {
+                    control.BackColor = DarkSurfaceColor;
+                    control.ForeColor = DarkTextColor;
+                }
+                else if (control is Button)
+                {
+                    control.BackColor = DarkSurfaceColor;
+                    control.ForeColor = DarkTextColor;
+                }
+                else if (control is Panel or GroupBox or TableLayoutPanel or FlowLayoutPanel)
+                {
+                    control.BackColor = control is Panel ? DarkWindowColor : DarkSurfaceColor;
+                    control.ForeColor = DarkTextColor;
+                }
+                else
+                {
+                    control.BackColor = DarkWindowColor;
+                    control.ForeColor = DarkTextColor;
+                }
+
+                if (control.Controls.Count > 0)
+                    ApplyDarkColors(control);
+            }
         }
 
         private void button2_Click(object sender, EventArgs e)
