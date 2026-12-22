@@ -2,9 +2,12 @@
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
 		<RootNamespace>BCU_console</RootNamespace>
+		<AssemblyName>BulkCrapUninstallerCommunity.Console</AssemblyName>
 
-		<Product>Command Line Interface for Bulk Crap Uninstaller</Product>
-		<AssemblyTitle>Command line utility that offers some of BCU's functionality for scripting</AssemblyTitle>
+		<Product>Bulk Crap Uninstaller Community Edition</Product>
+		<Company>VizionG</Company>
+		<Copyright>Copyright © 2017-2026 Marcin Szeniak and contributors; Community Edition maintained by VizionG</Copyright>
+		<AssemblyTitle>Bulk Crap Uninstaller Community Edition Console</AssemblyTitle>
 		
 		<ApplicationIcon>..\BulkCrapUninstaller\Resources\logo.ico</ApplicationIcon>
 		<StartupObject>BCU_console.Program</StartupObject>

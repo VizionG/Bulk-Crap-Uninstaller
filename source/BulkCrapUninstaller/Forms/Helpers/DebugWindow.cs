@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -34,7 +34,10 @@ namespace BulkCrapUninstaller.Forms
 
             InitializeComponent();
 
-            if (DesignMode) return;
+            
+            // Apply the application dark theme to this dialog.
+            ApplicationTheme.Apply(this);
+if (DesignMode) return;
 
             _settings.Subscribe(TestHandler, x => x.FilterHideMicrosoft, this);
             _settings.BindControl(checkBox1, x => x.FilterHideMicrosoft, this);

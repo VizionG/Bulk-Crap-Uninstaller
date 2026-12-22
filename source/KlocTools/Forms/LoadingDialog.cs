@@ -24,6 +24,14 @@ namespace Klocman.Forms
         {
             InitializeComponent();
 
+            BackColor = Color.FromArgb(32, 33, 36);
+            ForeColor = Color.FromArgb(238, 240, 243);
+            panel1.BackColor = Color.FromArgb(39, 42, 46);
+            label1.BackColor = Color.FromArgb(39, 42, 46);
+            label2.BackColor = Color.FromArgb(39, 42, 46);
+            label1.ForeColor = ForeColor;
+            label2.ForeColor = ForeColor;
+
             Text = title;
             label1.Text = title;
 

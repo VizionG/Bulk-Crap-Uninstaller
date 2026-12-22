@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -47,7 +47,6 @@ namespace BulkCrapUninstaller.Forms
 
         private readonly UninstallerListViewUpdater _listView;
         private readonly SettingTools _setMan;
-        private readonly WindowStyleController _styleController;
         private readonly AppUninstaller _appUninstaller;
         private readonly UninstallerListConfigurator _uninstallerListConfigurator;
 
@@ -79,10 +78,42 @@ namespace BulkCrapUninstaller.Forms
 
             InitializeComponent();
 
-            // Setup settings
+            // Persistent Community identity at the bottom of the left sidebar.
+            var communitySidebarLabel = new Label
+            {
+                Text = "COMMUNITY",
+                Dock = DockStyle.Bottom,
+                Height = 42,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point),
+                ForeColor = ApplicationTheme.MutedText,
+                BackColor = Color.Transparent,
+                Margin = new Padding(0),
+                Name = "communitySidebarLabel"
+            };
+            settingsSidebarPanel.Controls.Add(communitySidebarLabel);
+            communitySidebarLabel.BringToFront();
+
+            
+            // Keep donations accessible without interrupting the user with a popup.
+            var donateButton = new ToolStripButton("Donate")
+            {
+                Alignment = ToolStripItemAlignment.Right,
+                DisplayStyle = ToolStripItemDisplayStyle.Text,
+                AutoSize = true,
+                ToolTipText = "Support the original Bulk Crap Uninstaller developers"
+            };
+            donateButton.Click += donateButton_Click;
+            menuStrip.Items.Add(donateButton);
+// Setup settings
             _setMan = new SettingTools(Settings.Default.SettingBinder, this);
             _setMan.LoadSettings();
             BindControlsToSettings();
+
+            // Apply the saved visibility preferences immediately, including on first launch.
+            toolStrip.Visible = _setMan.Selected.Settings.ToolbarsShowToolbar;
+            statusStrip1.Visible = _setMan.Selected.Settings.ToolbarsShowStatusbar;
+            splitContainerListAndMap.Panel2Collapsed = !_setMan.Selected.Settings.ShowTreeMap;
 
             // Finish up setting controls and window, suspend after settings have loaded
             SuspendLayout();
@@ -147,6 +178,7 @@ namespace BulkCrapUninstaller.Forms
 
             // Setup the main window
             Icon = Resources.Icon_Logo;
+            splashScreen1.SplashScreenImage = CreateCommunitySplashImage(Properties.Resources._bcu_logo);
             // This is a duplicate of the about window logic-it doesn't have overhead but should probably be refactored.
             Assembly.GetExecutingAssembly().Modules.First().GetPEKind(out var pekind, out var ifmachine);
             bool isProbablyARM64;
@@ -159,7 +191,7 @@ namespace BulkCrapUninstaller.Forms
             {
                 isProbablyARM64 = true;
             }
-            MainTitleBarText = Text.Append(" v", Program.AssemblyVersion.ToString(Program.AssemblyVersion.Build != 0 ? 3 : 2))
+            MainTitleBarText = "Bulk Crap Uninstaller Community Edition".Append(" v", Program.AssemblyVersion.ToString(Program.AssemblyVersion.Build != 0 ? 3 : 2))
                 .AppendIf(!Program.IsInstalled, " ", Localisable.StrIsPortable)
                 .AppendIf(ProcessTools.Is64BitProcess, " ", Localisable.Str64Bit)
                 .AppendIf(isProbablyARM64, " ", "ARM")
@@ -167,8 +199,6 @@ namespace BulkCrapUninstaller.Forms
             Text = MainTitleBarText;
 
             Console.WriteLine(MainTitleBarText);
-
-            _styleController = new WindowStyleController(this);
 
             // Initialize the status bar
             toolStripLabelStatus_TextChanged(this, EventArgs.Empty);
@@ -195,7 +225,7 @@ namespace BulkCrapUninstaller.Forms
 
             treeMap1.ObjectNameGetter = o => ((ApplicationUninstallerEntry)o).DisplayName;
             treeMap1.ObjectValueGetter = o => ((ApplicationUninstallerEntry)o).EstimatedSize.GetKbSize();
-            treeMap1.ObjectColorGetter = o => ApplicationListConstants.GetApplicationTreemapColor((ApplicationUninstallerEntry)o);
+            treeMap1.ObjectColorGetter = o => ApplicationTheme.GetSemanticColor(ApplicationListConstants.GetApplicationTreemapColor((ApplicationUninstallerEntry)o));
 
             _uninstallerListPostProcesser.UninstallerPostprocessingProgressUpdate += UpdateTreemapOnPostprocessingUpdate;
 
@@ -212,6 +242,41 @@ namespace BulkCrapUninstaller.Forms
             _setMan.Selected.Subscribe((x, y) => splitContainerListAndMap.Panel2Collapsed = !y.NewValue, settings => settings.ShowTreeMap, this);
 
             uninstallerObjectListView.ContextMenuStrip = uninstallListContextMenuStrip;
+
+            // Apply the fork's application appearance after controls are initialized.
+            ApplicationTheme.Apply(this);
+        }
+
+        private static Bitmap CreateCommunitySplashImage(Bitmap source)
+        {
+            const string label = "COMMUNITY EDITION";
+            float fontSize = Math.Max(16f, source.Width / 15f);
+            using (var font = new Font("Segoe UI", fontSize, FontStyle.Bold, GraphicsUnit.Pixel))
+            {
+                var textSize = TextRenderer.MeasureText(label, font, new Size(source.Width, int.MaxValue),
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
+                int gap = Math.Max(6, (int)(fontSize * 0.18f));
+                int bottomPadding = Math.Max(8, (int)(fontSize * 0.25f));
+                var image = new Bitmap(source.Width, source.Height + gap + textSize.Height + bottomPadding);
+                using (var graphics = Graphics.FromImage(image))
+                using (var brush = new SolidBrush(Color.White))
+                using (var shadow = new SolidBrush(Color.FromArgb(180, 0, 0, 0)))
+                {
+                    graphics.Clear(Color.Transparent);
+                    graphics.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceOver;
+                    graphics.DrawImageUnscaled(source, 0, 0);
+                    graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                    var textBounds = new Rectangle(0, source.Height + gap, source.Width, textSize.Height);
+                    TextRenderer.DrawText(graphics, label, font,
+                        new Rectangle(textBounds.X + 1, textBounds.Y + 1, textBounds.Width, textBounds.Height),
+                        shadow.Color, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
+                        TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
+                    TextRenderer.DrawText(graphics, label, font, textBounds, brush.Color,
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
+                        TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
+                }
+                return image;
+            }
         }
 
         protected override void OnDpiChanged(DpiChangedEventArgs e)
@@ -583,7 +648,6 @@ namespace BulkCrapUninstaller.Forms
             // Bind controls to their respective settings
             settings.BindControl(displayToolbarToolStripMenuItem, x => x.ToolbarsShowToolbar, this);
             settings.BindControl(displaySettingsToolStripMenuItem, x => x.ToolbarsShowSettings, this);
-            settings.BindControl(useSystemThemeToolStripMenuItem, x => x.WindowUseSystemTheme, this);
             settings.BindControl(displayStatusbarToolStripMenuItem, x => x.ToolbarsShowStatusbar, this);
 
             settings.BindControl(showColorLegendToolStripMenuItem, x => x.UninstallerListShowLegend, this);
@@ -592,8 +656,6 @@ namespace BulkCrapUninstaller.Forms
                 x => x.ToolbarsShowSettings, this);
             settings.Subscribe((x, y) => toolStrip.Visible = y.NewValue,
                 x => x.ToolbarsShowToolbar, this);
-            settings.Subscribe((x, y) => _styleController.SetStyles(y.NewValue),
-                x => x.WindowUseSystemTheme, this);
             settings.Subscribe((x, y) => statusStrip1.Visible = y.NewValue,
                 x => x.ToolbarsShowStatusbar, this);
 
@@ -895,9 +957,8 @@ namespace BulkCrapUninstaller.Forms
 
         private void OnFirstApplicationStart()
         {
-            StartSetupWizard(false);
-
-            // On first start the updates are not searched from constructor to give user a chance to disable them.
+            // Community edition skips the first-run welcome wizard.
+            // The setup wizard remains available from the Tools menu.
             BackgroundSearchForUpdates();
         }
 
@@ -1491,9 +1552,7 @@ namespace BulkCrapUninstaller.Forms
                         }
 
                         if (Program.IsAfterUpgrade || isFirstRun)
-                        {
-                            NewsPopup.ShowPopup(this);
-                        }
+                        {                        }
 
                         //if (!_setMan.Selected.Settings.MiscNet4NagShown && !Program.Net4IsAvailable)
                         //{

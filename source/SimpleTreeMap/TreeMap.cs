@@ -53,8 +53,16 @@ namespace SimpleTreeMap
         private List<SliceRectangle<object>> _rectangles;
         private HashSet<object> _selectedObjects;
         private SliceRectangle<object> _currentHoveredRectangle;
-        private static readonly SolidBrush SelectedRectBrush = new(Color.DodgerBlue);
         readonly Dictionary<Color, Brush> _brushCache = new();
+
+        [DefaultValue(typeof(Color), "54, 83, 119")]
+        public Color SelectedColor { get; set; } = Color.FromArgb(54, 83, 119);
+
+        [DefaultValue(typeof(Color), "67, 72, 78")]
+        public Color SliceBorderColor { get; set; } = Color.FromArgb(67, 72, 78);
+
+        [DefaultValue(typeof(Color), "96, 156, 232")]
+        public Color HoverBorderColor { get; set; } = Color.FromArgb(96, 156, 232);
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [ReadOnly(true)]
@@ -77,6 +85,9 @@ namespace SimpleTreeMap
         public TreeMap()
         {
             InitializeComponent();
+
+            toolTip1.OwnerDraw = true;
+            toolTip1.Draw += ToolTip1_Draw;
 
             SetStyle(ControlStyles.ResizeRedraw, true);
             SetStyle(ControlStyles.DoubleBuffer, true);
@@ -169,7 +180,7 @@ namespace SimpleTreeMap
             //var font = new Font("Arial", 8);
             var gfx = e.Graphics;
 
-            gfx.FillRectangle(new SolidBrush(Color.Black), ClientRectangle);
+            gfx.Clear(BackColor);
 
             if (_rectangles == null)
             {
@@ -183,14 +194,45 @@ namespace SimpleTreeMap
                 if (r.PaintRect.IsEmpty)
                     continue;
 
-                if (_selectedObjects != null && r.Slice.Elements.Any(x => _selectedObjects.Contains(x.Object)))
-                    gfx.FillRectangle(SelectedRectBrush, r.PaintRect);
-                else
-                    gfx.FillRectangle(_brushCache[r.Slice.Elements.First().Color], r.PaintRect);
+                var isSelected = _selectedObjects != null &&
+                    r.Slice.Elements.Any(x => _selectedObjects.Contains(x.Object));
 
-                //gfx.DrawString(r.Slice.Elements.First().Object.ToString(), font,
-                //    new SolidBrush(Control.DefaultForeColor), r.X, r.Y);
+                if (isSelected)
+                {
+                    using (var selectedBrush = new SolidBrush(SelectedColor))
+                        gfx.FillRectangle(selectedBrush, r.PaintRect);
+                }
+                else
+                {
+                    gfx.FillRectangle(_brushCache[r.Slice.Elements.First().Color], r.PaintRect);
+                }
+
+                using (var border = new Pen(SliceBorderColor))
+                    gfx.DrawRectangle(border, r.PaintRect.X, r.PaintRect.Y,
+                        Math.Max(0, r.PaintRect.Width - 1), Math.Max(0, r.PaintRect.Height - 1));
+
+                if (ReferenceEquals(r, _currentHoveredRectangle))
+                {
+                    using (var hoverBorder = new Pen(HoverBorderColor, 2F))
+                        gfx.DrawRectangle(hoverBorder, r.PaintRect.X + 1, r.PaintRect.Y + 1,
+                            Math.Max(0, r.PaintRect.Width - 3), Math.Max(0, r.PaintRect.Height - 3));
+                }
             }
+        }
+
+        private void ToolTip1_Draw(object sender, DrawToolTipEventArgs e)
+        {
+            var bounds = e.Bounds;
+            using (var background = new SolidBrush(BackColor))
+                e.Graphics.FillRectangle(background, bounds);
+            using (var border = new Pen(SliceBorderColor))
+                e.Graphics.DrawRectangle(border, bounds.X, bounds.Y,
+                    Math.Max(0, bounds.Width - 1), Math.Max(0, bounds.Height - 1));
+
+            var textBounds = Rectangle.Inflate(bounds, -8, -5);
+            TextRenderer.DrawText(e.Graphics, e.ToolTipText, e.Font, textBounds, ForeColor,
+                TextFormatFlags.Left | TextFormatFlags.VerticalCenter |
+                TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
 
         protected override void OnResize(EventArgs e)

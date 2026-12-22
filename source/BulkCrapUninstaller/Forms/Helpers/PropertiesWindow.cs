@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -26,7 +26,10 @@ namespace BulkCrapUninstaller.Forms
         {
             InitializeComponent();
 
-            Icon = Resources.Icon_Logo;
+            
+            // Apply the application dark theme to this dialog.
+            ApplicationTheme.Apply(this);
+Icon = Resources.Icon_Logo;
 
             _titleBeginning = Text;
         }

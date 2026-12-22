@@ -21,6 +21,9 @@ namespace BulkCrapUninstaller.Forms
         private CustomNoteDialog()
         {
             InitializeComponent();
-        }
+        
+            // Apply the application dark theme to this dialog.
+            ApplicationTheme.Apply(this);
+}
     }
 }

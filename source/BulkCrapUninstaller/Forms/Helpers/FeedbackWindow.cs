@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -13,7 +13,10 @@ namespace BulkCrapUninstaller.Forms
         public FeedbackWindow()
         {
             InitializeComponent();
-            webBrowser.DocumentCompleted += webBrowser_DocumentCompleted;
+            
+            // Apply the application dark theme to this dialog.
+            ApplicationTheme.Apply(this);
+webBrowser.DocumentCompleted += webBrowser_DocumentCompleted;
             webBrowser.ScrollBarsEnabled = false;
             //webBrowser.Visible = false;
         }

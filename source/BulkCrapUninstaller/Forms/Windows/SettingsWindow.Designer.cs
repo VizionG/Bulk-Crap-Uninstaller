@@ -38,7 +38,7 @@ namespace BulkCrapUninstaller.Forms
             label5 = new Label();
             textBoxPostUninstall = new TextBox();
             label6 = new Label();
-            groupBoxMisc = new GroupBox();
+            groupBoxMisc = new BorderlessSettingsPanel();
             flowLayoutPanel3 = new FlowLayoutPanel();
             checkBoxColorblind = new CheckBox();
             checkBoxDpiaware = new CheckBox();
@@ -53,8 +53,8 @@ namespace BulkCrapUninstaller.Forms
             comboBoxLanguage = new ComboBox();
             label9 = new Label();
             label10 = new Label();
-            groupBoxMessages = new GroupBox();
-            groupBoxBackup = new GroupBox();
+            groupBoxMessages = new BorderlessSettingsPanel();
+            groupBoxBackup = new BorderlessSettingsPanel();
             directorySelectBoxBackup = new Klocman.Controls.DirectorySelectBox();
             flowLayoutPanel9 = new FlowLayoutPanel();
             radioButtonBackupAsk = new RadioButton();
@@ -70,20 +70,20 @@ namespace BulkCrapUninstaller.Forms
             panel2 = new Panel();
             comboBoxRestore = new ComboBox();
             label2 = new Label();
-            groupBoxExternal = new GroupBox();
+            groupBoxExternal = new BorderlessSettingsPanel();
             checkBoxEnableExternal = new CheckBox();
             flowLayoutPanel2 = new FlowLayoutPanel();
             label7 = new Label();
             button2 = new Button();
-            tabControl = new TabControl();
+            tabControl = new BorderlessSettingsTabControl();
             tabPageGeneral = new TabPage();
             propertiesSidebar1 = new BulkCrapUninstaller.Controls.PropertiesSidebar();
             tabPageInterface = new TabPage();
-            groupBoxLanguage = new GroupBox();
+            groupBoxLanguage = new BorderlessSettingsPanel();
             tabPageUninstallation = new TabPage();
             uninstallationSettings1 = new BulkCrapUninstaller.Controls.UninstallationSettings();
             tabPageDetection = new TabPage();
-            groupBoxAppStores = new GroupBox();
+            groupBoxAppStores = new BorderlessSettingsPanel();
             labelWinUpdateInfo = new Label();
             checkBoxScanWinUpdates = new CheckBox();
             labelWinFeatureInfo = new Label();
@@ -93,23 +93,23 @@ namespace BulkCrapUninstaller.Forms
             checkBoxScoop = new CheckBox();
             checkBoxOculus = new CheckBox();
             checkBoxChoco = new CheckBox();
-            groupBox1 = new GroupBox();
+            groupBox1 = new BorderlessSettingsPanel();
             flowLayoutPanel7 = new FlowLayoutPanel();
             checkBoxScanRegistry = new CheckBox();
             checkBoxScanDrives = new CheckBox();
             checkBoxPreDefined = new CheckBox();
             tabPageExternal = new TabPage();
             tabPageFolders = new TabPage();
-            groupBoxProgramFolders = new GroupBox();
+            groupBoxProgramFolders = new BorderlessSettingsPanel();
             textBoxProgramFolders = new TextBox();
             checkBoxRemovable = new CheckBox();
             checkBoxAutoInstallFolderDetect = new CheckBox();
             labelProgramFolders = new Label();
             tabPageMisc = new TabPage();
             cacheSettings1 = new BulkCrapUninstaller.Controls.Settings.CacheSettings();
-            groupBox2 = new GroupBox();
+            groupBox2 = new BorderlessSettingsPanel();
             flowLayoutPanel4 = new FlowLayoutPanel();
-            groupBox3 = new GroupBox();
+            groupBox3 = new BorderlessSettingsPanel();
             flowLayoutPanel10 = new FlowLayoutPanel();
             panel4 = new Panel();
             usageTracker1 = new UsageTracker();
@@ -151,7 +151,7 @@ namespace BulkCrapUninstaller.Forms
             // 
             // splitContainer1
             // 
-            splitContainer1.BorderStyle = BorderStyle.Fixed3D;
+            splitContainer1.BorderStyle = BorderStyle.None;
             resources.ApplyResources(splitContainer1, "splitContainer1");
             splitContainer1.Name = "splitContainer1";
             // 
@@ -457,7 +457,6 @@ namespace BulkCrapUninstaller.Forms
             tabControl.Name = "tabControl";
             tabControl.SelectedIndex = 0;
             tabControl.SizeMode = TabSizeMode.FillToRight;
-            tabControl.SelectedIndexChanged += tabControl_SelectedIndexChanged;
             // 
             // tabPageGeneral
             // 
@@ -791,17 +790,17 @@ namespace BulkCrapUninstaller.Forms
 
         #endregion
 
-        private GroupBox groupBoxMessages;
+        private BorderlessSettingsPanel groupBoxMessages;
         private CheckBox checkBoxLoud;
         private ComboBox comboBoxRestore;
         private ComboBox comboBoxJunk;
         private Label label2;
         private Label label1;
         private Button button2;
-        private GroupBox groupBoxMisc;
+        private BorderlessSettingsPanel groupBoxMisc;
         private CheckBox checkBoxUpdateSearch;
         private UsageTracker usageTracker1;
-        private GroupBox groupBoxExternal;
+        private BorderlessSettingsPanel groupBoxExternal;
         private FlowLayoutPanel flowLayoutPanel1;
         private Panel panel1;
         private Panel panel2;
@@ -826,7 +825,7 @@ namespace BulkCrapUninstaller.Forms
         private TabPage tabPageGeneral;
         private Controls.PropertiesSidebar propertiesSidebar1;
         private TabPage tabPageFolders;
-        private GroupBox groupBoxProgramFolders;
+        private BorderlessSettingsPanel groupBoxProgramFolders;
         private Label labelProgramFolders;
         private TextBox textBoxProgramFolders;
         private CheckBox checkBoxAutoLoad;
@@ -836,7 +835,7 @@ namespace BulkCrapUninstaller.Forms
         private CheckBox checkBoxShowAllBadJunk;
         private CheckBox checkBoxNeverFeedback;
         private TabPage tabPageDetection;
-        private GroupBox groupBoxAppStores;
+        private BorderlessSettingsPanel groupBoxAppStores;
         private CheckBox checkBoxScanSteam;
         private CheckBox checkBoxScanStoreApps;
         private CheckBox checkBoxScanWinFeatures;
@@ -844,21 +843,21 @@ namespace BulkCrapUninstaller.Forms
         private Label labelWinFeatureInfo;
         private Label labelWinUpdateInfo;
         private CheckBox checkBoxAutoInstallFolderDetect;
-        private GroupBox groupBox1;
+        private BorderlessSettingsPanel groupBox1;
         private FlowLayoutPanel flowLayoutPanel7;
         private CheckBox checkBoxScanRegistry;
         private CheckBox checkBoxScanDrives;
         private CheckBox checkBoxPreDefined;
         private TabPage tabPageInterface;
-        private GroupBox groupBoxLanguage;
-        private GroupBox groupBoxBackup;
+        private BorderlessSettingsPanel groupBoxLanguage;
+        private BorderlessSettingsPanel groupBoxBackup;
         private FlowLayoutPanel flowLayoutPanel9;
         private RadioButton radioButtonBackupAsk;
         private RadioButton radioButtonBackupNever;
         private RadioButton radioButtonBackupAuto;
         private Klocman.Controls.DirectorySelectBox directorySelectBoxBackup;
         private Controls.Settings.CacheSettings cacheSettings1;
-        private GroupBox groupBox3;
+        private BorderlessSettingsPanel groupBox3;
         private FlowLayoutPanel flowLayoutPanel10;
         private CheckBox checkBoxChoco;
         private CheckBox checkBoxOculus;
@@ -866,7 +865,7 @@ namespace BulkCrapUninstaller.Forms
         private CheckBox checkBoxColorblind;
         private CheckBox checkBoxScoop;
         private CheckBox checkBoxDpiaware;
-        private GroupBox groupBox2;
+        private BorderlessSettingsPanel groupBox2;
         private FlowLayoutPanel flowLayoutPanel4;
         private Panel panel5;
         private ComboBox comboBoxDoubleClick;

@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -15,8 +15,12 @@ namespace BulkCrapUninstaller.Forms
         private NewsPopup()
         {
             InitializeComponent();
+            // Donations are now available from the main window instead of this popup.
+            linkLabel7.Visible = false;
 
-            if (DesignMode) return;
+// Apply the application dark theme to this dialog.
+            ApplicationTheme.Apply(this);
+if (DesignMode) return;
 
             var version = Program.AssemblyVersion;
             labelTitle.Text = string.Format(Program.IsAfterUpgrade ? Localisable.NewsPopup_UpdatedTitle : Localisable.NewsPopup_FirstStartTitle,

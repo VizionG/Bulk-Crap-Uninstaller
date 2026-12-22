@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -17,7 +17,10 @@ namespace BulkCrapUninstaller.Forms
         private RatingPopup()
         {
             InitializeComponent();
-        }
+        
+            // Apply the application dark theme to this dialog.
+            ApplicationTheme.Apply(this);
+}
 
         public static UninstallerRating ShowRateDialog(Form owner, string applicationName)
         {

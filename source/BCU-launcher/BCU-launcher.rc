@@ -77,13 +77,13 @@ BEGIN
     BEGIN
         BLOCK "080904b0"
         BEGIN
-            VALUE "CompanyName", "Marcin Szeniak"
-            VALUE "FileDescription", "BCUninstaller launcher"
+            VALUE "CompanyName", "VizionG"
+            VALUE "FileDescription", "Bulk Crap Uninstaller Community Edition launcher"
             VALUE "FileVersion", "1.2.0.0"
-            VALUE "InternalName", "BCUninstaller.exe"
-            VALUE "LegalCopyright", "Copyright (C) 2023"
-            VALUE "OriginalFilename", "BCUninstaller.exe"
-            VALUE "ProductName", "BCUninstaller launcher"
+            VALUE "InternalName", "BulkCrapUninstallerCommunity.Launcher.exe"
+            VALUE "LegalCopyright", "Copyright (C) 2017-2026 Marcin Szeniak and contributors; Community Edition maintained by VizionG"
+            VALUE "OriginalFilename", "BulkCrapUninstallerCommunity.Launcher.exe"
+            VALUE "ProductName", "Bulk Crap Uninstaller Community Edition launcher"
             VALUE "ProductVersion", "1.2.0.0"
         END
     END

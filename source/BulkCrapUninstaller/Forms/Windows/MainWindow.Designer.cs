@@ -137,9 +137,7 @@ namespace BulkCrapUninstaller.Forms
             showTreemapToolStripMenuItem = new ToolStripMenuItem();
             displaySettingsToolStripMenuItem = new ToolStripMenuItem();
             displayStatusbarToolStripMenuItem = new ToolStripMenuItem();
-            toolStripSeparator12 = new ToolStripSeparator();
-            useSystemThemeToolStripMenuItem = new ToolStripMenuItem();
-            toolStripSeparator33 = new ToolStripSeparator();
+            toolStripSeparator12 = new ToolStripSeparator();            toolStripSeparator33 = new ToolStripSeparator();
             autosizeAllColumnsToolStripMenuItem = new ToolStripMenuItem();
             filteringToolStripMenuItem = new ToolStripMenuItem();
             advancedApplicationsToolStripMenuItem = new ToolStripMenuItem();
@@ -598,9 +596,7 @@ namespace BulkCrapUninstaller.Forms
             // settingsSidebarPanel
             // 
             resources.ApplyResources(settingsSidebarPanel, "settingsSidebarPanel");
-            settingsSidebarPanel.Controls.Add(propertiesSidebar);
-            settingsSidebarPanel.Controls.Add(label1);
-            settingsSidebarPanel.Controls.Add(groupBox1);
+            settingsSidebarPanel.Controls.Add(propertiesSidebar);            settingsSidebarPanel.Controls.Add(groupBox1);
             settingsSidebarPanel.Name = "settingsSidebarPanel";
             // 
             // propertiesSidebar
@@ -893,7 +889,7 @@ namespace BulkCrapUninstaller.Forms
             // exportDialog
             // 
             exportDialog.DefaultExt = "txt";
-            exportDialog.FileName = "New BCUninstaller Export";
+            exportDialog.FileName = "New Community Edition Export";
             resources.ApplyResources(exportDialog, "exportDialog");
             exportDialog.RestoreDirectory = true;
             exportDialog.FileOk += exportDialog_FileOk;
@@ -965,7 +961,7 @@ namespace BulkCrapUninstaller.Forms
             // 
             // viewToolStripMenuItem
             // 
-            viewToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { showColorLegendToolStripMenuItem, displayToolbarToolStripMenuItem, showTreemapToolStripMenuItem, displaySettingsToolStripMenuItem, displayStatusbarToolStripMenuItem, toolStripSeparator12, useSystemThemeToolStripMenuItem, toolStripSeparator33, autosizeAllColumnsToolStripMenuItem });
+            viewToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { showColorLegendToolStripMenuItem, displayToolbarToolStripMenuItem, showTreemapToolStripMenuItem, displaySettingsToolStripMenuItem, displayStatusbarToolStripMenuItem, toolStripSeparator33, autosizeAllColumnsToolStripMenuItem });
             viewToolStripMenuItem.Name = "viewToolStripMenuItem";
             resources.ApplyResources(viewToolStripMenuItem, "viewToolStripMenuItem");
             viewToolStripMenuItem.DropDownOpening += viewToolStripMenuItem_DropDownOpening;
@@ -1005,13 +1001,6 @@ namespace BulkCrapUninstaller.Forms
             // 
             toolStripSeparator12.Name = "toolStripSeparator12";
             resources.ApplyResources(toolStripSeparator12, "toolStripSeparator12");
-            // 
-            // useSystemThemeToolStripMenuItem
-            // 
-            useSystemThemeToolStripMenuItem.Checked = true;
-            useSystemThemeToolStripMenuItem.CheckState = CheckState.Checked;
-            useSystemThemeToolStripMenuItem.Name = "useSystemThemeToolStripMenuItem";
-            resources.ApplyResources(useSystemThemeToolStripMenuItem, "useSystemThemeToolStripMenuItem");
             // 
             // toolStripSeparator33
             // 
@@ -1695,9 +1684,7 @@ namespace BulkCrapUninstaller.Forms
         private ToolStripMenuItem msiInstallContextMenuStripItem;
         private ToolStripMenuItem msiUninstallContextMenuStripItem;
         private ToolStripMenuItem msiQuietUninstallContextMenuStripItem;
-        private ToolStripMenuItem uninstallToolStripMenuItem;
-        private ToolStripMenuItem useSystemThemeToolStripMenuItem;
-        private ToolStripMenuItem submitFeedbackToolStripMenuItem;
+        private ToolStripMenuItem uninstallToolStripMenuItem;        private ToolStripMenuItem submitFeedbackToolStripMenuItem;
         private ToolStripMenuItem loadUninstallerListToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator10;
         private ToolStripMenuItem toolStripMenuItem8;

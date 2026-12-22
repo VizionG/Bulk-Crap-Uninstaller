@@ -1,4 +1,4 @@
-Ôªø/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -21,6 +21,8 @@ namespace BulkCrapUninstaller.Forms
         public AboutBox()
         {
             InitializeComponent();
+            Text = "About Bulk Crap Uninstaller Community Edition";
+ApplicationTheme.Apply(this);
             labelVersion.Text += AssemblyVersion;
             labelCopyright.Text = AssemblyCopyright;
             labelCompanyName.Text = AssemblyCompany;
@@ -59,10 +61,10 @@ namespace BulkCrapUninstaller.Forms
                 new {culture =  CultureInfo.GetCultureInfo("es"), translator = "MS-PC2, Freddynic159, Emilio J. Grao"},
 
                 // fr - French
-                new {culture =  CultureInfo.GetCultureInfo("fr"), translator = "Thierry Delaunay, Orph√©e V."},
+                new {culture =  CultureInfo.GetCultureInfo("fr"), translator = "Thierry Delaunay, OrphÈe V."},
 
                 // Hungarian
-                new {culture =  CultureInfo.GetCultureInfo("hu"), translator = "Phoenix (D√∂br√∂ntei S√°ndor)"},
+                new {culture =  CultureInfo.GetCultureInfo("hu"), translator = "Phoenix (Dˆbrˆntei S·ndor)"},
 
                 // it - Italian
                 new {culture =  CultureInfo.GetCultureInfo("it"), translator = "Luca Carrabba (luca.carrabba@yahoo.com)"},
@@ -80,7 +82,7 @@ namespace BulkCrapUninstaller.Forms
                 new {culture =  CultureInfo.GetCultureInfo("pl"), translator = "Marcin Szeniak"},
 
                 // pt - Portuguese
-                new {culture =  CultureInfo.GetCultureInfo("pt-PT"), translator = "Artur √Ålvaro Pereira"},
+                new {culture =  CultureInfo.GetCultureInfo("pt-PT"), translator = "Artur ¡lvaro Pereira"},
                 new {culture =  CultureInfo.GetCultureInfo("pt-BR"), translator = "Silvio Corral"},
 
                 // Russian
@@ -93,13 +95,13 @@ namespace BulkCrapUninstaller.Forms
                 new {culture = CultureInfo.GetCultureInfo("sv"), translator = "@glecas"},
 
                 // Turkish
-                new {culture = CultureInfo.GetCultureInfo("tr"), translator = "Harun G√ºng√∂r, @DogancanYr"},
+                new {culture = CultureInfo.GetCultureInfo("tr"), translator = "Harun G¸ngˆr, @DogancanYr"},
 
                 // Ukrainian
                 new {culture = CultureInfo.GetCultureInfo("uk"), translator = "Serhii Horoshko"},
 
                 // Vietnamese
-                new {culture = CultureInfo.GetCultureInfo("vi"), translator = "wanwanvxt / V≈© Xu√¢n Tr∆∞·ªùng"},
+                new {culture = CultureInfo.GetCultureInfo("vi"), translator = "wanwanvxt / Vu Xu‚n Tru?ng"},
                 
                 // Simplified Chinese
                 new {culture = CultureInfo.GetCultureInfo("zh-Hans"), translator = "cc713"},

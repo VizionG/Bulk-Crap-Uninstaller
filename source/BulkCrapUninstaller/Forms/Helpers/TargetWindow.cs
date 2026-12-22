@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -27,7 +27,10 @@ namespace BulkCrapUninstaller.Forms
         {
             InitializeComponent();
 
-            fileTargeter1.DirectoriesSelected += DirectoryTargeterDirectoriesSelected;
+            
+            // Apply the application dark theme to this dialog.
+            ApplicationTheme.Apply(this);
+fileTargeter1.DirectoriesSelected += DirectoryTargeterDirectoriesSelected;
             windowTargeter1.PickingStarted += WindowTargeter1OnPickingStarted;
             windowTargeter1.WindowSelected += WindowTargeterWindowSelected;
         }

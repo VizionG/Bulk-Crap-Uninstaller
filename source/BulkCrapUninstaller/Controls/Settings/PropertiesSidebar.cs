@@ -20,6 +20,51 @@ namespace BulkCrapUninstaller.Controls
             InitializeComponent();
         }
 
+        [Browsable(false), EditorBrowsable(EditorBrowsableState.Never)]
+        public void ConfigureForSettingsLayout(int availableWidth = 690)
+        {
+            SuspendLayout();
+            var width = System.Math.Max(480, availableWidth);
+            Width = width;
+            Height = 369;
+
+            var gap = 14;
+            var leftWidth = (width - gap) * 44 / 100;
+            var rightWidth = width - gap - leftWidth;
+            groupBox2.Location = new System.Drawing.Point(0, 0);
+            groupBox2.Width = leftWidth;
+            groupBox2.Height = 369;
+            groupBox2.Dock = DockStyle.None;
+
+            groupBox1.Location = new System.Drawing.Point(leftWidth + gap, 0);
+            groupBox1.Width = rightWidth;
+            groupBox1.Height = 369;
+            groupBox1.Dock = DockStyle.None;
+
+            flowLayoutPanel2.Dock = DockStyle.Fill;
+            flowLayoutPanel1.Dock = DockStyle.Fill;
+            foreach (Control control in flowLayoutPanel2.Controls)
+            {
+                if (control is CheckBox checkBox)
+                {
+                    checkBox.AutoSize = false;
+                    checkBox.Width = System.Math.Max(120, leftWidth - 24);
+                    checkBox.Height = 36;
+                }
+            }
+            foreach (Control control in flowLayoutPanel1.Controls)
+            {
+                if (control is CheckBox checkBox)
+                {
+                    checkBox.AutoSize = false;
+                    checkBox.Width = System.Math.Max(120, rightWidth - 24);
+                    checkBox.Height = 36;
+                    checkBox.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular);
+                }
+            }
+            ResumeLayout(true);
+        }
+
         protected override void OnLoad(System.EventArgs e)
         {
             base.OnLoad(e);

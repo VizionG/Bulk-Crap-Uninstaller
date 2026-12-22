@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -63,14 +63,14 @@ namespace BulkCrapUninstaller.Forms
         private UninstallProgressWindow()
         {
             InitializeComponent();
+            ApplicationTheme.Apply(this);
 
-            Text += " - Bulk Crap Uninstaller";
+            Text += " - Bulk Crap Uninstaller Community Edition";
 
             Opacity = 0;
 
             Icon = Resources.Icon_Logo;
 
-            toolStrip1.Renderer = new ToolStripProfessionalRenderer(new StandardSystemColorTable());
 
             var windowHandle = Handle;
             // Shutdown blocking not available below Windows Vista

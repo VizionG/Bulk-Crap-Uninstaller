@@ -254,8 +254,10 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
             if (e.Model is not ApplicationUninstallerEntry entry) return;
 
             var color = ApplicationListConstants.GetApplicationBackColor(entry);
+            e.Item.ForeColor = ApplicationTheme.Text;
+
             if (!color.IsEmpty)
-                e.Item.BackColor = color;
+                e.Item.BackColor = ApplicationTheme.GetSemanticColor(color);
         }
 
         public void UpdateColumnFiltering(bool anyUninstallers)

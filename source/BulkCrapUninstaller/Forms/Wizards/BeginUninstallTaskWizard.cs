@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -27,7 +27,10 @@ namespace BulkCrapUninstaller.Forms
         {
             InitializeComponent();
 
-            Icon = MessageBoxes.DefaultOwner.Icon;
+            
+            // Apply the application dark theme to this dialog.
+            ApplicationTheme.Apply(this);
+Icon = MessageBoxes.DefaultOwner.Icon;
             DialogResult = DialogResult.Cancel;
 
             tabControl1.TabIndex = 0;

@@ -199,6 +199,9 @@ namespace BulkCrapUninstaller
                 }
             }
 
+            else
+                currentCulture = EnUsCulture;
+
             if (!currentCulture.Name.ContainsAny(SupportedLanguages.Select(x => x.Parent.Name),
                 StringComparison.OrdinalIgnoreCase))
                 currentCulture = EnUsCulture;

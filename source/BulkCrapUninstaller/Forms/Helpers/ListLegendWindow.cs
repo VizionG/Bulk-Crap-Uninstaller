@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -20,7 +20,10 @@ namespace BulkCrapUninstaller.Forms
         {
             InitializeComponent();
 
-            listLegend1.CloseRequested += (sender, args) =>
+            
+            // Apply the application dark theme to this dialog.
+            ApplicationTheme.Apply(this);
+listLegend1.CloseRequested += (sender, args) =>
             {
                 Visible = false;
                 Owner.Focus();

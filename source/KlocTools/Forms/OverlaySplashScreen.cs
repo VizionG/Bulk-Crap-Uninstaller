@@ -31,6 +31,10 @@ namespace Klocman.Forms
         private OverlaySplashScreen()
         {
             InitializeComponent();
+
+            // Keep the startup overlay consistent with the application's dark theme.
+            BackColor = Color.FromArgb(32, 33, 36);
+            startupSplashPictureBox.BackColor = BackColor;
         }
 
         /// <summary>

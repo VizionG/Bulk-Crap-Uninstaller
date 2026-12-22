@@ -94,7 +94,8 @@ namespace BulkCrapUninstaller
         /// </summary>
         internal static void PrepareSettings()
         {
-            const string exeName = "BCUninstaller";
+            const string exeName = "BulkCrapUninstallerCommunity";
+            const string settingsName = "BulkCrapUninstallerCommunity";
 
             IsAfterUpgrade = false;
             try
@@ -105,10 +106,13 @@ namespace BulkCrapUninstaller
                     File.Exists(Path.Combine(dir.Parent.FullName, exeName + ".exe"))) dir = dir.Parent;
 
                 var settingsDir = dir.FullName;
-                ConfigFileFullname = Path.Combine(settingsDir, exeName + ".settings");
+                ConfigFileFullname = Path.Combine(settingsDir, settingsName + ".settings");
+                var legacySettingsPath = Path.Combine(settingsDir, "BCUninstaller.settings");
+                if (!File.Exists(ConfigFileFullname) && File.Exists(legacySettingsPath))
+                    File.Copy(legacySettingsPath, ConfigFileFullname);
 
                 PortableSettingsProvider.PortableSettingsProvider.AppSettingsPathOverride = settingsDir;
-                PortableSettingsProvider.PortableSettingsProvider.ApplicationNameOverride = exeName;
+                PortableSettingsProvider.PortableSettingsProvider.ApplicationNameOverride = settingsName;
 
                 var settingsXmlDocument = XDocument.Parse(File.ReadAllText(ConfigFileFullname));
                 if (settingsXmlDocument.Root == null) throw new FormatException("Missing root element");

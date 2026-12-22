@@ -1,10 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<AssemblyName>BCUninstaller</AssemblyName>
+		<AssemblyName>BulkCrapUninstallerCommunity</AssemblyName>
 		
-		<Product>Bulk Crap Uninstaller</Product>
-		<AssemblyTitle>Remove large amounts of unwanted applications quickly</AssemblyTitle>
+		<Product>Bulk Crap Uninstaller Community Edition</Product>
+		<Company>VizionG</Company>
+		<Copyright>Copyright © 2017-2026 Marcin Szeniak and contributors; Community Edition maintained by VizionG</Copyright>
+		<AssemblyTitle>Bulk Crap Uninstaller Community Edition</AssemblyTitle>
+		<Description>Bulk Crap Uninstaller Community Edition</Description>
+		<InformationalVersion>$(Version)-Community</InformationalVersion>
 
 		<ApplicationIcon>Resources\logo.ico</ApplicationIcon>
 		<StartupObject>BulkCrapUninstaller.EntryPoint</StartupObject>
@@ -79,6 +83,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <EmbeddedResource Update="Controls\Settings\PropertiesSidebar.resx">
+	    <LogicalName>BulkCrapUninstaller.Controls.PropertiesSidebar.resources</LogicalName>
+	  </EmbeddedResource>
 	  <EmbeddedResource Update="Properties\Localisable.resx">
 	    <Generator>ResXFileCodeGenerator</Generator>
 	    <LastGenOutput>Localisable.Designer.cs</LastGenOutput>

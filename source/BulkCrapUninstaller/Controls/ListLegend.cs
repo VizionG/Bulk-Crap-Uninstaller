@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using BulkCrapUninstaller.Functions.ApplicationList;
+using BulkCrapUninstaller.Forms;
 using Klocman.Forms.Tools;
 
 namespace BulkCrapUninstaller.Controls
@@ -18,6 +19,8 @@ namespace BulkCrapUninstaller.Controls
         public ListLegend()
         {
             InitializeComponent();
+            ApplicationTheme.ThemeChanged += ApplicationTheme_ThemeChanged;
+            Disposed += (sender, args) => ApplicationTheme.ThemeChanged -= ApplicationTheme_ThemeChanged;
         }
 
         protected override void OnLoad(EventArgs e)
@@ -28,14 +31,36 @@ namespace BulkCrapUninstaller.Controls
             UpdateColors();
         }
 
+        private void ApplicationTheme_ThemeChanged(object sender, EventArgs e)
+        {
+            if (IsDisposed) return;
+            if (IsHandleCreated && InvokeRequired)
+            {
+                try { BeginInvoke(new Action(UpdateColors)); }
+                catch (InvalidOperationException) { }
+                return;
+            }
+            UpdateColors();
+        }
+
         private void UpdateColors()
         {
-            flowLayoutPanellabelInvalid.BackColor = ApplicationListConstants.Colors.InvalidColor;
-            flowLayoutPanellabelOrphaned.BackColor = ApplicationListConstants.Colors.UnregisteredColor;
-            flowLayoutPanellabelUnverified.BackColor = ApplicationListConstants.Colors.UnverifiedColor;
-            flowLayoutPanellabelVerified.BackColor = ApplicationListConstants.Colors.VerifiedColor;
-            flowLayoutPanellabelWinFeature.BackColor = ApplicationListConstants.Colors.WindowsFeatureColor;
-            flowLayoutPanellabelStoreApp.BackColor = ApplicationListConstants.Colors.WindowsStoreAppColor;
+            flowLayoutPanellabelInvalid.BackColor = ApplicationTheme.GetSemanticColor(ApplicationListConstants.Colors.InvalidColor);
+            flowLayoutPanellabelOrphaned.BackColor = ApplicationTheme.GetSemanticColor(ApplicationListConstants.Colors.UnregisteredColor);
+            flowLayoutPanellabelUnverified.BackColor = ApplicationTheme.GetSemanticColor(ApplicationListConstants.Colors.UnverifiedColor);
+            flowLayoutPanellabelVerified.BackColor = ApplicationTheme.GetSemanticColor(ApplicationListConstants.Colors.VerifiedColor);
+            flowLayoutPanellabelWinFeature.BackColor = ApplicationTheme.GetSemanticColor(ApplicationListConstants.Colors.WindowsFeatureColor);
+            flowLayoutPanellabelStoreApp.BackColor = ApplicationTheme.GetSemanticColor(ApplicationListConstants.Colors.WindowsStoreAppColor);
+
+            foreach (var label in new[] { labelInvalid, labelOrphaned, labelUnverified, labelVerified, labelWinFeature, labelStoreApp })
+            {
+                label.ForeColor = ApplicationTheme.Text;
+                label.BackColor = Color.Transparent;
+            }
+
+            labelLegend.BackColor = ApplicationTheme.Surface;
+            labelLegend.ForeColor = ApplicationTheme.Text;
+            BackColor = ApplicationTheme.Surface;
         }
 
         [Browsable(false), EditorBrowsable(EditorBrowsableState.Never)]
