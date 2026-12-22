@@ -43,7 +43,7 @@ jobs:
       - name: Publish self-contained x64 application
         shell: pwsh
         run: >
-          msbuild source\BulkCrapUninstaller.sln /t:Publish
+          msbuild source\BulkCrapUninstaller.sln /restore /t:Publish
           /p:Configuration=Release /p:Platform=x64
           /p:TargetFramework=net8.0-windows10.0.18362.0
           /p:RuntimeIdentifier=win-x64 /p:SelfContained=true
