@@ -43,12 +43,20 @@ jobs:
       - name: Build elevated architecture launcher
         shell: pwsh
         run: |
-          msbuild source\\BulkCrapUninstaller.sln /t:BCU-launcher /m /p:Configuration=Release /p:Platform=x64 "/p:SolutionDir=${{ github.workspace }}\\source\\" /p:GenerateManifest=false /verbosity:minimal
-          $launcher = "bin\\launcher\\BulkCrapUninstallerCommunity.Launcher.exe"
-          if (-not (Test-Path $launcher)) {
-            throw "The elevated launcher was not produced: $launcher"
+          $launcherOutput = Join-Path $env:GITHUB_WORKSPACE "bin\launcher"
+          New-Item -ItemType Directory -Force -Path $launcherOutput | Out-Null
+
+          msbuild "source\BCU-launcher\BCU-launcher.vcxproj" /t:Build /m /p:Configuration=Release /p:Platform=Win32 "/p:OutDir=$launcherOutput\" /p:TargetName=BCU-launcher /p:GenerateManifest=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) {
+            throw "Building the elevated launcher failed with exit code $LASTEXITCODE"
           }
-          Copy-Item $launcher "dist\\package\\BCU-Community\\BCU-launcher.exe"
+
+          $launcher = Join-Path $launcherOutput "BCU-launcher.exe"
+          if (-not (Test-Path $launcher)) {
+            Get-ChildItem (Join-Path $env:GITHUB_WORKSPACE "bin") -Recurse -Filter "*.exe" -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+            throw "The elevated launcher was not produced at the expected path: $launcher"
+          }
+          Copy-Item $launcher (Join-Path $env:GITHUB_WORKSPACE "dist\package\BCU-Community\BCU-launcher.exe") -Force
 
       - name: Publish self-contained x64 application
         shell: pwsh
