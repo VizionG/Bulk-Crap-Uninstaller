@@ -40,38 +40,39 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path "dist\package\BCU-Community\win-x64", "dist\package\BCU-Community\win-arm64" | Out-Null
 
-      - name: Publish self-contained x64 application
-        shell: pwsh
-        run: >
-          msbuild source\BulkCrapUninstaller.sln /restore /t:Publish
-          /p:Configuration=Release /p:Platform=x64
-          /p:TargetFramework=net8.0-windows10.0.18362.0
-          /p:RuntimeIdentifier=win-x64 /p:SelfContained=true
-          /p:PublishSingleFile=false /p:PublishReadyToRun=false /p:PublishTrimmed=false
-          /p:PublishProtocol=FileSystem
-          /p:PublishDir="${{ github.workspace }}\dist\package\BCU-Community\win-x64\"
-          /verbosity:minimal
-
-      - name: Publish self-contained ARM64 application
-        shell: pwsh
-        run: >
-          msbuild source\BulkCrapUninstaller.sln /t:Publish
-          /p:Configuration=Release /p:Platform=ARM64
-          /p:TargetFramework=net8.0-windows10.0.18362.0
-          /p:RuntimeIdentifier=win-arm64 /p:SelfContained=true
-          /p:PublishSingleFile=false /p:PublishReadyToRun=false /p:PublishTrimmed=false
-          /p:PublishProtocol=FileSystem
-          /p:PublishDir="${{ github.workspace }}\dist\package\BCU-Community\win-arm64\"
-          /verbosity:minimal
-
       - name: Build elevated architecture launcher
         shell: pwsh
         run: |
-          msbuild source\BulkCrapUninstaller.sln /t:BCU-launcher /m /p:Configuration=Release /p:Platform="Any CPU" "/p:SolutionDir=${{ github.workspace }}\source\" /verbosity:minimal
-          if (-not (Test-Path "bin\launcher\BCU-launcher.exe")) {
-            throw "The BCU launcher was not produced at bin\launcher\BCU-launcher.exe."
+          msbuild source\\BulkCrapUninstaller.sln /t:BCU-launcher /m /p:Configuration=Release /p:Platform=x64 "/p:SolutionDir=${{ github.workspace }}\\source\\" /p:GenerateManifest=false /verbosity:minimal
+          $launcher = "bin\\launcher\\BulkCrapUninstallerCommunity.Launcher.exe"
+          if (-not (Test-Path $launcher)) {
+            throw "The elevated launcher was not produced: $launcher"
           }
-          Copy-Item "bin\launcher\BCU-launcher.exe" "dist\package\BCU-Community\BCU-launcher.exe"
+          Copy-Item $launcher "dist\\package\\BCU-Community\\BCU-launcher.exe"
+
+      - name: Publish self-contained x64 application
+        shell: pwsh
+        run: |
+          $projects = Get-ChildItem "source" -Recurse -Filter "*.csproj"
+          foreach ($project in $projects) {
+            [xml]$xml = Get-Content $project.FullName
+            $outputTypes = @($xml.SelectNodes("//*[local-name()='OutputType']") | ForEach-Object { $_.'#text' })
+            if ($outputTypes -notcontains "Exe" -and $outputTypes -notcontains "exe" -and $outputTypes -notcontains "WinExe" -and $outputTypes -notcontains "winexe") { continue }
+            msbuild $project.FullName /restore /m /t:Publish /p:filealignment=512 /p:Configuration=Release /p:Platform=x64 /p:TargetFramework=net8.0-windows10.0.18362.0 /p:RuntimeIdentifier=win-x64 /p:SelfContained=true /p:PublishSingleFile=false /p:PublishProtocol=FileSystem /p:PublishReadyToRun=false /p:PublishTrimmed=false "/p:PublishDir=${{ github.workspace }}\\dist\\package\\BCU-Community\\win-x64\\" /verbosity:minimal
+            if ($LASTEXITCODE -ne 0) { throw "Publishing failed for $($project.FullName) (x64)." }
+          }
+
+      - name: Publish self-contained ARM64 application
+        shell: pwsh
+        run: |
+          $projects = Get-ChildItem "source" -Recurse -Filter "*.csproj"
+          foreach ($project in $projects) {
+            [xml]$xml = Get-Content $project.FullName
+            $outputTypes = @($xml.SelectNodes("//*[local-name()='OutputType']") | ForEach-Object { $_.'#text' })
+            if ($outputTypes -notcontains "Exe" -and $outputTypes -notcontains "exe" -and $outputTypes -notcontains "WinExe" -and $outputTypes -notcontains "winexe") { continue }
+            msbuild $project.FullName /restore /m /t:Publish /p:filealignment=512 /p:Configuration=Release /p:Platform=ARM64 /p:TargetFramework=net8.0-windows10.0.18362.0 /p:RuntimeIdentifier=win-arm64 /p:SelfContained=true /p:PublishSingleFile=false /p:PublishProtocol=FileSystem /p:PublishReadyToRun=false /p:PublishTrimmed=false "/p:PublishDir=${{ github.workspace }}\\dist\\package\\BCU-Community\\win-arm64\\" /verbosity:minimal
+            if ($LASTEXITCODE -ne 0) { throw "Publishing failed for $($project.FullName) (ARM64)." }
+          }
 
       - name: Include documentation and legal files
         shell: pwsh
