@@ -1,68 +1,147 @@
-[![Donate](https://img.shields.io/badge/donate-paypal-brightgreen.svg)](http://klocmansoftware.weebly.com/donate.html)
+[![Donate to the original developers](https://img.shields.io/badge/Donate-Original%20Developers-brightgreen.svg)](http://klocmansoftware.weebly.com/donate.html)
 [![GitHub release](https://img.shields.io/github/release/VizionG/Bulk-Crap-Uninstaller.svg)](https://github.com/VizionG/Bulk-Crap-Uninstaller/releases)
-[![license](https://img.shields.io/github/license/VizionG/Bulk-Crap-Uninstaller.svg)](https://github.com/VizionG/Bulk-Crap-Uninstaller/blob/master/Licence.txt)
-
-### Community Edition maintained by [VizionG](https://github.com/VizionG)
+[![License](https://img.shields.io/github/license/VizionG/Bulk-Crap-Uninstaller.svg)](https://github.com/VizionG/Bulk-Crap-Uninstaller/blob/master/Licence.txt)
+[![Maintained by VizionG](https://img.shields.io/badge/Maintained%20by-VizionG-blue.svg)](https://github.com/VizionG)
 
 # Bulk Crap Uninstaller Community Edition
 
-Bulk Crap Uninstaller Community Edition is the VizionG-maintained community fork of the original Bulk Crap Uninstaller. It retains the original project's uninstall engine and open-source licensing while adding a modernized Windows interface and Community Edition branding.
+**A community-maintained evolution of Bulk Crap Uninstaller, bringing a refreshed Windows experience while preserving the original application's powerful uninstall capabilities.**
 
-The application is a free (as in speech) program uninstaller. It excels at removing large amounts of applications with minimal user input. It can clean up leftovers, detect orphaned applications, run uninstallers according to premade lists, and much more! Even though BCU was made with IT pros in mind, it can be used by anyone with a basic understanding of how applications are installed/uninstalled in Windows.
+The **Bulk Crap Uninstaller Community Edition (BCU Community)** is an independent community fork of the original [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller), maintained by [VizionG](https://github.com/VizionG).
 
-BCU is fully compatible with Windows Store Apps, Steam, Windows Features and has special support for many uninstalling systems (NSIS, InnoSetup, Msiexec, and many other). Check below for a full list of functions.
+Built upon the original project's proven uninstall engine, this edition aims to give BCU a more modern identity, a refreshed interface and an improved overall user experience, while preserving the functionality that made the original application popular.
 
-The Community Edition is licensed under the Apache 2.0 open-source license, and can be used in both private and commercial settings for free and with no obligations, as long as no conditions of the license are broken.
+The goal is simple: **keep everything that makes BCU useful, while giving it a fresh look and continuing its development within the community.**
 
-[Visit the original project's homepage](https://www.bcuninstaller.com/) to see the full list of quirks and features!
+## What's different in the Community Edition?
 
-[Read the online documentation](https://htmlpreview.github.io/?https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/doc/BCU_manual.html) if you have any questions or issues (the help file included with all releases). If you didn't find an answer to your question, feel free to [open a new issue](https://github.com/Klocman/Bulk-Crap-Uninstaller/issues/new).
+The Community Edition focuses on modernizing the application and giving the project a distinct identity without losing sight of its original purpose.
+
+- **Community-driven development** – An independently maintained fork with its own development direction and release cycle.
+- **Modernized interface** – A refreshed user interface inspired by the visual language of modern Windows.
+- **Dark mode** – A redesigned dark appearance with improved contrast and readability.
+- **Windows-inspired styling** – Updated menus, controls, layouts and visual elements.
+- **Community Edition branding** – A distinct identity throughout the application.
+- **Independent releases** – Dedicated installers and portable builds distributed through this repository.
+- **Original uninstall engine** – Retains the core functionality and uninstall capabilities of the upstream project.
+
+The Community Edition remains a work in progress. Improvements, refinements and fixes are introduced as development continues.
+
+## About Bulk Crap Uninstaller
+
+Bulk Crap Uninstaller is a free and open-source program uninstaller for Windows. It excels at removing large numbers of applications with minimal user input.
+
+It can:
+
+- Detect and remove applications, including orphaned installations.
+- Clean up leftover files and registry entries.
+- Uninstall multiple applications in batches.
+- Automatically run uninstallers using predefined lists.
+- Detect and manage applications installed through different installation systems.
+- Handle Windows Store applications, Steam games and Windows features.
+- Support a wide range of uninstall technologies, including NSIS, Inno Setup and Windows Installer (MSI).
+
+Although originally designed with IT professionals in mind, BCU can be used by anyone with a basic understanding of how applications are installed and removed in Windows.
 
 ## Download
-You can get the latest Community Edition build from the [Community Edition releases page](https://github.com/VizionG/Bulk-Crap-Uninstaller/releases). Community Edition installers and portable builds are published through this fork's GitHub releases. Third-party mirrors may distribute the original upstream edition and are not Community Edition builds.
 
-#### What are the different variants?
-- Setup - Installs BCU as a normal application. If your system is missing the required .NET runtime, it is automatically installed as well.
-- Portable - Self-contained version that does not require the .NET runtime to run. It includes a runtime which is why the file size is so large.
-- net - Stand-alone portable version that requires the .NET runtime to be installed. Much smaller file size than the full Portable version.
+<https://github.com/VizionG/Bulk-Crap-Uninstaller/releases>
 
-#### Nightly builds
-If you want to get the latest features and fixes as soon as they are available, you can download a nightly build from the [actions page](https://github.com/VizionG/Bulk-Crap-Uninstaller/actions/workflows/ci.yaml).
+The official Community Edition downloads are published exclusively through this fork's GitHub Releases.
+
+Available packages:
+
+| Package | Description |
+|---|---|
+| **Setup** | Standard Windows installer. Installs the application like a regular Windows program. |
+| **Portable** | Self-contained version that includes the required .NET runtime. No separate .NET installation is needed. |
+
+Both package types are intended to provide an easy way to use the Community Edition without having to compile the application yourself.
+
+### Supported architectures
+
+- Windows x64 (64-bit)
+- Windows ARM64
+
+The Community Edition does not currently target 32-bit Windows.
 
 ## System requirements
-#### Bulk Crap Uninstaller Community Edition (based on BCU v6)
-- Earliest supported OS: Windows 10 (may work on Windows 7)
-- Requirements: .NET 8 desktop runtime (not needed for portable)
 
-The current Community Edition release is available from the fork's releases page.
+| Requirement | Details |
+|---|---|
+| Operating system | Windows 10 or later |
+| Architecture | x64 or ARM64 |
+| Framework | .NET 8 Desktop Runtime |
+| Portable edition | Runtime included |
 
-_*Note: Since none of the supported systems have x86 versions, v6 releases no longer include an x86 build. If you need one you can still compile it yourself, or you can use the AnyCPU build instead._
+The Setup edition can install the required .NET runtime when necessary. The Portable edition includes its runtime and can run without a separate .NET installation.
 
-#### BCUninstaller v5
-- Earliest supported OS: Windows 7 SP1 with all Platform Updates (KB2670838, KB2533623, etc.)
-- Requirements: .NET 6 desktop runtime (not needed for portable)
+## Original project and attribution
 
-If you get a DLL error on startup then try running Windows Update. If you get a framework error, install .NET6 either manually or through Windows Update.
+The Community Edition would not exist without the work of the original Bulk Crap Uninstaller developers.
 
-To get this version download the [latest available 5.x release](https://github.com/Klocman/Bulk-Crap-Uninstaller/releases/tag/v5.9).
+This fork builds upon the original project's source code, uninstall engine and existing functionality. The original authors and contributors deserve recognition for creating and maintaining the software on which this edition is based.
 
-_*Note: The Portable version does not require the .NET6 runtime to be installed, since it is included (that's why the portable version is so large)._
+- **Original project:** [Klocman/Bulk-Crap-Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller)
+- **Original homepage:** [bcuninstaller.com](https://www.bcuninstaller.com/)
+- **Community fork:** [VizionG/Bulk-Crap-Uninstaller](https://github.com/VizionG/Bulk-Crap-Uninstaller)
 
-#### BCUninstaller v1 - v4
-- Earliest supported OS: Windows XP (XP support may be dodgy in later releases)
-- Requirements: .Net Framework 4.5 (some versions can run on .Net Framework 3.5 with reduced functionality)
+**Donations:** If you would like to financially support the original BCU developers, please use their original donation page:
 
-Make sure you have .Net Framework 4.5 installed with all available updates for your system (it is not installed on XP by default).
+[Donate to the original developers](http://klocmansoftware.weebly.com/donate.html)
 
-To get this version compile the [legacy 4.x branch](https://github.com/Klocman/Bulk-Crap-Uninstaller/tree/legacy-4.x) or download the [latest available 4.x release](https://github.com/Klocman/Bulk-Crap-Uninstaller/releases/tag/v4.16).
+Donations through this link support the original developers, not the Community Edition maintainer.
 
-## How can I help?
-Please check the [contribution](CONTRIBUTING.md) notes!
+## Documentation and support
 
-## Compiling
-Development is done on Visual Studio 2022. The solution should just load and build without doing anything extra, provided necessary VS features are installed.
-The installer is compiled with InnoSetup v6.4. To make a release you have to first run the `publish.bat` script.
+The Community Edition retains the original project's documentation as a reference for its functionality.
+
+- [Original project homepage](https://www.bcuninstaller.com/)
+- [Online documentation](https://htmlpreview.github.io/?https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/doc/BCU_manual.html)
+- [Community Edition releases](https://github.com/VizionG/Bulk-Crap-Uninstaller/releases)
+- [Report a problem or request an improvement](https://github.com/VizionG/Bulk-Crap-Uninstaller/issues/new)
+
+For issues specifically related to the Community Edition, please open an issue in this repository.
+
+## Contributing
+
+Contributions, suggestions, bug reports and improvements are welcome.
+
+If you would like to help improve the Community Edition, you can:
+
+- Report bugs and unexpected behaviour.
+- Suggest new features and interface improvements.
+- Submit fixes and improvements through pull requests.
+- Help test new releases.
+
+Please read the [contribution guidelines](CONTRIBUTING.md) before submitting changes.
+
+## Compiling from source
+
+Development is based on the original Bulk Crap Uninstaller source code, with Community Edition modifications maintained in this fork.
+
+The project uses Visual Studio 2022 and the required .NET and C++ build components.
+
+For release builds, refer to the GitHub Actions workflows and the repository's build configuration.
+
+## License
+
+The Community Edition is distributed under the **Apache License 2.0**, in accordance with the licensing terms of the original project.
+
+It is free and open-source software and can be used in personal and commercial environments, provided the applicable license conditions are respected.
+
+See [Licence.txt](Licence.txt) for the full license text.
 
 ## Screenshots
-![preview](../gh-pages/assets/1.png)
-![preview](../gh-pages/assets/4.png)
+
+Screenshots of the application will be added here as the Community Edition interface continues to evolve.
+
+![Bulk Crap Uninstaller Community Edition](../gh-pages/assets/1.png)
+
+![Bulk Crap Uninstaller Community Edition](../gh-pages/assets/4.png)
+
+---
+
+**Bulk Crap Uninstaller Community Edition**  
+Maintained by [VizionG](https://github.com/VizionG)  
+Based on the original [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller).
