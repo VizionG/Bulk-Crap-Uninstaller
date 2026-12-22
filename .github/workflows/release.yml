@@ -1,0 +1,135 @@
+name: Build and publish Community Edition release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build Windows packages and publish release
+    runs-on: windows-2022
+    env:
+      APP_VERSION: ${{ github.ref_name }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore solution
+        shell: pwsh
+        run: msbuild source\BulkCrapUninstaller.sln /t:Restore /p:Configuration=Release /p:Platform="Any CPU" /verbosity:minimal
+
+      - name: Run tests
+        shell: pwsh
+        run: dotnet test source\BulkCrapUninstallerTests\BulkCrapUninstallerTests.csproj --configuration Release --no-restore --logger "trx;LogFileName=CommunityEdition.trx"
+
+      - name: Prepare package directories
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "dist\package\BCU-Community\win-x64", "dist\package\BCU-Community\win-arm64" | Out-Null
+
+      - name: Publish self-contained x64 application
+        shell: pwsh
+        run: >
+          msbuild source\BulkCrapUninstaller.sln /t:Publish
+          /p:Configuration=Release /p:Platform=x64
+          /p:TargetFramework=net8.0-windows10.0.18362.0
+          /p:RuntimeIdentifier=win-x64 /p:SelfContained=true
+          /p:PublishSingleFile=false /p:PublishReadyToRun=false /p:PublishTrimmed=false
+          /p:PublishProtocol=FileSystem
+          /p:PublishDir="${{ github.workspace }}\dist\package\BCU-Community\win-x64\"
+          /verbosity:minimal
+
+      - name: Publish self-contained ARM64 application
+        shell: pwsh
+        run: >
+          msbuild source\BulkCrapUninstaller.sln /t:Publish
+          /p:Configuration=Release /p:Platform=ARM64
+          /p:TargetFramework=net8.0-windows10.0.18362.0
+          /p:RuntimeIdentifier=win-arm64 /p:SelfContained=true
+          /p:PublishSingleFile=false /p:PublishReadyToRun=false /p:PublishTrimmed=false
+          /p:PublishProtocol=FileSystem
+          /p:PublishDir="${{ github.workspace }}\dist\package\BCU-Community\win-arm64\"
+          /verbosity:minimal
+
+      - name: Build elevated architecture launcher
+        shell: pwsh
+        run: |
+          msbuild source\BulkCrapUninstaller.sln /t:BCU-launcher /m /p:Configuration=Release /p:Platform="Any CPU" "/p:SolutionDir=${{ github.workspace }}\source\" /verbosity:minimal
+          if (-not (Test-Path "bin\launcher\BCU-launcher.exe")) {
+            throw "The BCU launcher was not produced at bin\launcher\BCU-launcher.exe."
+          }
+          Copy-Item "bin\launcher\BCU-launcher.exe" "dist\package\BCU-Community\BCU-launcher.exe"
+
+      - name: Include documentation and legal files
+        shell: pwsh
+        run: |
+          $package = "dist\package\BCU-Community"
+          Copy-Item "Licence.txt" "$package\Licence.txt"
+          Copy-Item "NOTICE" "$package\NOTICE"
+          Copy-Item "PrivacyPolicy.txt" "$package\PrivacyPolicy.txt"
+          if (Test-Path "doc\BCU_manual.html") {
+            Copy-Item "doc\BCU_manual.html" "$package\BCU_manual.html"
+          }
+          foreach ($runtime in @("win-x64", "win-arm64")) {
+            $exe = Join-Path $package "$runtime\BulkCrapUninstallerCommunity.exe"
+            if (-not (Test-Path $exe)) {
+              throw "Expected application executable missing: $exe"
+            }
+          }
+
+      - name: Create portable ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist\package\BCU-Community" -DestinationPath "dist\BCU-Community-$env:APP_VERSION-Portable.zip" -CompressionLevel Optimal
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress --yes
+
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            throw "Inno Setup compiler not found: $iscc"
+          }
+          & $iscc "installer\CommunityRelease.iss"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Inno Setup failed with exit code $LASTEXITCODE"
+          }
+
+      - name: Publish GitHub release assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:APP_VERSION
+          $installer = "dist\BCU-Community-$tag-Setup.exe"
+          $portable = "dist\BCU-Community-$tag-Portable.zip"
+          foreach ($asset in @($installer, $portable)) {
+            if (-not (Test-Path $asset)) {
+              throw "Release asset was not generated: $asset"
+            }
+          }
+
+          $title = "Bulk Crap Uninstaller Community Edition $tag"
+          gh release view $tag --repo "${{ github.repository }}" 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $installer $portable --repo "${{ github.repository }}" --clobber
+          }
+          else {
+            gh release create $tag $installer $portable --repo "${{ github.repository }}" --title $title --generate-notes
+          }
